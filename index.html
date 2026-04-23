@@ -1,0 +1,721 @@
+<html lang="pt-BR">
+
+<head></head>
+
+<body
+    class="bg-background text-on-background font-body-rg selection:bg-primary-container selection:text-on-primary-container">
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Korea Care - Diagnóstico de Pele IA</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&amp;family=Noto+Serif:wght@500;600&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#ffb4a5",
+                        "tertiary-fixed-dim": "#cdc5c0",
+                        "secondary-container": "#e5e2dd",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed-variant": "#474743",
+                        "on-surface": "#111111",
+                        "on-tertiary-fixed-variant": "#4b4642",
+                        "on-primary-fixed": "#3e0400",
+                        "on-secondary-container": "#656461",
+                        "outline": "#222222",
+                        "on-secondary-fixed": "#1c1c19",
+                        "tertiary": "#605b57",
+                        "secondary-fixed": "#e5e2dd",
+                        "on-primary-fixed-variant": "#8e1300",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#79736f",
+                        "surface-container-low": "#f5f5f5",
+                        "tertiary-fixed": "#e9e1dc",
+                        "error-container": "#ffdad6",
+                        "surface-bright": "#ffffff",
+                        "background": "#ffffff",
+                        "surface-container-highest": "#d4d4d4",
+                        "on-tertiary-fixed": "#1e1b18",
+                        "inverse-surface": "#111111",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#ffffff",
+                        "primary": "#F05A3E",
+                        "inverse-on-surface": "#f5f5f5",
+                        "surface": "#ffffff",
+                        "surface-container-high": "#e8e8e8",
+                        "on-surface-variant": "#555555",
+                        "on-background": "#111111",
+                        "primary-fixed": "#ffdad3",
+                        "on-primary": "#ffffff",
+                        "surface-variant": "#e5e5e5",
+                        "surface-dim": "#d9d9d9",
+                        "on-tertiary": "#ffffff",
+                        "inverse-primary": "#ffb4a5",
+                        "outline-variant": "#e0e0e0",
+                        "secondary": "#444444",
+                        "surface-tint": "#F05A3E",
+                        "primary-container": "#F05A3E",
+                        "surface-container": "#f0f0f0",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#c9c6c2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "section-gap": "120px",
+                        "margin-desktop": "64px",
+                        "gutter": "24px",
+                        "unit": "8px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "display-lg": [
+                            "Noto Serif"
+                        ],
+                        "title-sm": [
+                            "Manrope"
+                        ],
+                        "label-xs": [
+                            "Manrope"
+                        ],
+                        "body-rg": [
+                            "Manrope"
+                        ],
+                        "headline-md": [
+                            "Noto Serif"
+                        ]
+                    },
+                    "fontSize": {
+                        "display-lg": [
+                            "48px",
+                            {
+                                "lineHeight": "1.1",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "600"
+                            }
+                        ],
+                        "title-sm": [
+                            "14px",
+                            {
+                                "lineHeight": "1.4",
+                                "letterSpacing": "0.1em",
+                                "fontWeight": "700"
+                            }
+                        ],
+                        "label-xs": [
+                            "12px",
+                            {
+                                "lineHeight": "1.2",
+                                "fontWeight": "600"
+                            }
+                        ],
+                        "body-rg": [
+                            "16px",
+                            {
+                                "lineHeight": "1.6",
+                                "fontWeight": "400"
+                            }
+                        ],
+                        "headline-md": [
+                            "32px",
+                            {
+                                "lineHeight": "1.2",
+                                "fontWeight": "500"
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings:
+                'FILL' 0,
+                'wght' 400,
+                'GRAD' 0,
+                'opsz' 24
+        }
+    </style>
+    <!-- TopNavBar -->
+    <nav
+        class="fixed top-0 w-full z-50 bg-white border-b border-black/10">
+        <div class="flex justify-between items-center w-full px-8 py-4 max-w-screen-2xl mx-auto">
+            <!-- Brand Logo -->
+            <div>
+                <img src="logo korea kare.png" alt="Korea Care" class="h-10 w-auto" />
+            </div>
+            <!-- Navigation Links -->
+            <ul class="hidden md:flex items-center gap-8">
+                <li><a class="text-[#F05A3E] border-b-2 border-[#F05A3E] pb-1 font-serif tracking-tight text-sm font-medium uppercase hover:opacity-80 transition-all duration-300 Active: scale-95 duration-150 ease-in-out"
+                        href="#">DIAGNÓSTICO IA</a></li>
+                <li><a class="text-black/70 hover:text-[#F05A3E] transition-colors font-serif tracking-tight text-sm font-medium uppercase"
+                        href="#">PRODUTOS</a></li>
+                <li><a class="text-black/70 hover:text-[#F05A3E] transition-colors font-serif tracking-tight text-sm font-medium uppercase"
+                        href="#">KITS</a></li>
+                <li><a class="text-black/70 hover:text-[#F05A3E] transition-colors font-serif tracking-tight text-sm font-medium uppercase"
+                        href="#">BEST SELLERS</a></li>
+                <li><a class="text-black/70 hover:text-[#F05A3E] transition-colors font-serif tracking-tight text-sm font-medium uppercase"
+                        href="#">MARCAS</a></li>
+                <li><a class="text-black/70 hover:text-[#F05A3E] transition-colors font-serif tracking-tight text-sm font-medium uppercase"
+                        href="#">SOBRE NÓS</a></li>
+            </ul>
+            <!-- Trailing Icons -->
+            <div class="flex items-center gap-4 text-black">
+                <button class="hover:opacity-80 transition-all duration-300"><span class="material-symbols-outlined"
+                        data-icon="search">search</span></button>
+                <button class="hover:opacity-80 transition-all duration-300"><span class="material-symbols-outlined"
+                        data-icon="person">person</span></button>
+                <button class="hover:opacity-80 transition-all duration-300"><span class="material-symbols-outlined"
+                        data-icon="shopping_cart">shopping_cart</span></button>
+            </div>
+        </div>
+    </nav>
+    <main class="pt-[80px]">
+        <!-- Hero Section -->
+        <section
+            class="relative min-h-[921px] flex items-center overflow-hidden px-margin-mobile md:px-margin-desktop py-section-gap bg-[#f2f2f0]">
+            <div class="absolute inset-0 z-0">
+                <img class="w-full h-full object-cover object-[center_45%] opacity-80"
+                    data-alt="Close up of a woman with glowing healthy skin, soft natural light, minimalist background, clinical aesthetic"
+                    src="image_fundo.png" />
+                <div
+                    class="absolute inset-0 bg-gradient-to-r from-surface-container-lowest/90 via-surface-container-lowest/50 to-transparent">
+                </div>
+            </div>
+            <div class="relative z-10 w-full max-w-container-max mx-auto">
+                <!-- Hero Content -->
+                <div class="max-w-2xl flex flex-col gap-8">
+                    <h1 class="font-display-lg text-display-lg text-on-surface">
+                        A IA que revela o que sua pele realmente precisa.
+                    </h1>
+                    <p class="font-body-rg text-body-rg text-on-surface-variant max-w-lg">
+                        Diagnóstico gratuito em 2 minutos. Receba sua rotina personalizada e compre os produtos certos
+                        para resultados reais.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                        <button
+                            class="bg-[#F05A3E] text-white font-title-sm text-title-sm uppercase px-8 py-4 rounded-DEFAULT hover:bg-[#d84a30] transition-colors flex items-center justify-center gap-2">
+                            FAZER DIAGNÓSTICO GRÁTIS
+                            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+                        </button>
+                        <button
+                            class="bg-transparent text-on-surface border border-outline font-title-sm text-title-sm uppercase px-8 py-4 rounded-DEFAULT hover:bg-surface-container-low transition-colors flex items-center justify-center">
+                            VER PRODUTOS
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Revolution Section (New) -->
+        <section class="py-24 px-margin-mobile md:px-margin-desktop bg-[#f2f2f0] overflow-hidden">
+            <div class="max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Left Side: Pain Points -->
+                <div class="lg:col-span-3 flex flex-col gap-6">
+                    <h2 class="font-display-lg text-2xl text-black">Você também sente isso?</h2>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-[#F05A3E] text-xl mt-0.5"
+                                data-icon="cancel">cancel</span>
+                            <span class="text-sm text-black/60">Compra produtos caros e não funciona</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-[#F05A3E] text-xl mt-0.5"
+                                data-icon="cancel">cancel</span>
+                            <span class="text-sm text-black/60">Vê dica no TikTok e se arrepende</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-[#F05A3E] text-xl mt-0.5"
+                                data-icon="cancel">cancel</span>
+                            <span class="text-sm text-black/60">Usa ativo errado e irrita sua pele</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-[#F05A3E] text-xl mt-0.5"
+                                data-icon="cancel">cancel</span>
+                            <span class="text-sm text-black/60">Não sabe a ordem correta dos produtos</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-[#F05A3E] text-xl mt-0.5"
+                                data-icon="cancel">cancel</span>
+                            <span class="text-sm text-black/60">Já tentou de tudo e nada resolveu</span>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Center: Circular Element -->
+                <div class="lg:col-span-2 flex justify-center items-center relative">
+                    <div
+                        class="w-40 h-40 rounded-full border border-black/20 flex flex-col items-center justify-center text-center p-4">
+                        <span class="text-[10px] font-bold tracking-[0.2em] uppercase leading-tight text-black">Chega de tentativa
+                            e erro.</span>
+                        <span class="material-symbols-outlined text-black/30 mt-2 rotate-45"
+                            data-icon="north_east">north_east</span>
+                    </div>
+                </div>
+                <!-- Right Side: Content -->
+                <div class="lg:col-span-4 flex flex-col gap-6">
+                    <h2 class="font-headline-md text-3xl text-black">Chegou a revolução do skincare.</h2>
+                    <p class="font-body-rg text-body-rg text-black/60">
+                        Nossa IA analisa sua pele profundamente e cria o plano perfeito para você.
+                    </p>
+                    <div>
+                        <button
+                            class="bg-[#F05A3E] text-white font-title-sm text-title-sm uppercase px-8 py-4 rounded-DEFAULT hover:bg-[#d84a30] transition-colors">
+                            FAZER DIAGNÓSTICO AGORA
+                        </button>
+                    </div>
+                </div>
+                <!-- Far Right: Product Visuals -->
+                <div class="lg:col-span-3 flex justify-end">
+                    <div class="relative w-full aspect-square max-w-[300px]">
+                        <img alt="Skincare Collection" class="w-full h-full object-contain"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlVIk5i2vs9KaEwKQX0vw9_mAku3A7jU3FqTXMa3nxh9n4HYLNlc--qHPjoyNJ2N2vLg29EMlI2p0VapvmbI8NQ1vdhqvMfs0MDODU1bBc51q6CDWhRwWmx_mf-AfkfCsn2P6JBkPpnyE4v50KtNvLtCssX6nGsB2YqtJ8i2X0SwQ60EzBBCbYoZxj8Yec0-eggdsclC5i7tMdMpx5dbdYtKLQQ0ip-kY3zJLKLbhNwwI_V6cAqEFktND3XsrD6ulB1-8Q_qUOZN4" />
+                        <div
+                            class="absolute -bottom-4 -left-4 w-32 h-32 bg-surface-container-low rounded-lg p-2 shadow-sm -z-10 opacity-50">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Como funciona a nossa IA Section -->
+        <section class="py-20 px-margin-mobile md:px-margin-desktop bg-white">
+            <div class="max-w-container-max mx-auto flex flex-col lg:flex-row gap-12 items-center">
+                <div class="lg:w-1/3 flex flex-col gap-6">
+                    <span class="font-label-xs text-label-xs text-[#F05A3E] uppercase tracking-widest">COMO FUNCIONA A
+                        NOSSA IA</span>
+                    <h2 class="font-display-lg text-4xl text-on-surface">Diagnóstico inteligente em 4 passos</h2>
+                    <p class="font-body-rg text-body-rg text-on-surface-variant">Em menos de 2 minutos, você recebe um
+                        plano personalizado para sua pele.</p>
+                    <div>
+                        <button
+                            class="bg-[#F05A3E] text-white font-title-sm text-title-sm uppercase px-8 py-4 rounded-DEFAULT hover:bg-[#d84a30] transition-colors inline-flex items-center gap-2">
+                            FAZER DIAGNÓSTICO AGORA
+                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </button>
+                        <p class="text-xs text-on-surface-variant mt-3 ml-2">Leva apenas 2 minutos</p>
+                    </div>
+                </div>
+                <div class="lg:w-2/3 grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <!-- Step 1 -->
+                    <div class="flex flex-col items-center text-center gap-4">
+                        <div
+                            class="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center font-display-lg text-xl text-on-surface">
+                            1</div>
+                        <div
+                            class="w-full aspect-[1/2] rounded-[30px] border-[6px] border-surface-container-low p-4 relative overflow-hidden bg-white shadow-sm flex flex-col gap-3">
+                            <div class="w-1/2 h-1 bg-surface-container-highest mx-auto rounded-full mb-2"></div>
+                            <div
+                                class="w-full h-8 bg-surface-container-lowest border border-surface-container-highest rounded flex items-center px-2 text-[8px] text-on-surface-variant">
+                                Oleosa</div>
+                            <div
+                                class="w-full h-8 bg-surface-container-lowest border border-surface-container-highest rounded flex items-center px-2 text-[8px] text-on-surface-variant">
+                                Seca</div>
+                            <div
+                                class="w-full h-8 bg-surface-container-lowest border border-surface-container-highest rounded flex items-center px-2 text-[8px] text-on-surface-variant">
+                                Mista</div>
+                        </div>
+                        <p class="text-xs font-semibold text-on-surface">Responda perguntas rápidas sobre sua pele e
+                            hábitos</p>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="flex flex-col items-center text-center gap-4 mt-8 md:mt-0">
+                        <div
+                            class="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center font-display-lg text-xl text-on-surface">
+                            2</div>
+                        <div
+                            class="w-full aspect-[1/2] rounded-[30px] border-[6px] border-surface-container-low p-4 relative overflow-hidden bg-white shadow-sm flex flex-col gap-3">
+                            <div class="w-1/2 h-1 bg-surface-container-highest mx-auto rounded-full mb-2"></div>
+                            <div class="h-2 w-3/4 bg-surface-container-high rounded-full"></div>
+                            <div class="h-2 w-1/2 bg-surface-container-high rounded-full"></div>
+                            <div class="h-2 w-full bg-surface-container-high rounded-full mt-4"></div>
+                            <div class="h-2 w-5/6 bg-surface-container-high rounded-full"></div>
+                        </div>
+                        <p class="text-xs font-semibold text-on-surface">Nossa IA analisa mais de 20 fatores e entende
+                            sua pele</p>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="flex flex-col items-center text-center gap-4">
+                        <div
+                            class="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center font-display-lg text-xl text-on-surface">
+                            3</div>
+                        <div
+                            class="w-full aspect-[1/2] rounded-[30px] border-[6px] border-surface-container-low p-4 relative overflow-hidden bg-white shadow-sm flex flex-col gap-3 items-center justify-center">
+                            <div class="w-1/2 h-1 bg-surface-container-highest mx-auto rounded-full absolute top-4">
+                            </div>
+                            <span class="text-3xl font-display-lg text-[#F05A3E]">82</span>
+                            <div class="w-full space-y-2 mt-2">
+                                <div class="h-1 w-full bg-surface-container-high rounded-full">
+                                    <div class="h-full w-[82%] bg-[#F05A3E] rounded-full"></div>
+                                </div>
+                                <div class="h-1 w-full bg-surface-container-high rounded-full">
+                                    <div class="h-full w-[60%] bg-[#F05A3E] rounded-full"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-xs font-semibold text-on-surface">Você recebe seu score e diagnóstico completo
+                        </p>
+                    </div>
+                    <!-- Step 4 -->
+                    <div class="flex flex-col items-center text-center gap-4 mt-8 md:mt-0">
+                        <div
+                            class="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center font-display-lg text-xl text-on-surface">
+                            4</div>
+                        <div
+                            class="w-full aspect-[1/2] rounded-[30px] border-[6px] border-surface-container-low p-4 relative overflow-hidden bg-white shadow-sm flex flex-col gap-3">
+                            <div class="w-1/2 h-1 bg-surface-container-highest mx-auto rounded-full mb-2"></div>
+                            <div class="flex items-center gap-2 border-b border-surface-container-high pb-2">
+                                <div class="w-6 h-6 bg-surface-container-highest rounded-full"></div>
+                                <div class="h-2 w-16 bg-surface-container-high rounded-full"></div>
+                            </div>
+                            <div class="flex items-center gap-2 border-b border-surface-container-high pb-2">
+                                <div class="w-6 h-6 bg-surface-container-highest rounded-full"></div>
+                                <div class="h-2 w-16 bg-surface-container-high rounded-full"></div>
+                            </div>
+                        </div>
+                        <p class="text-xs font-semibold text-on-surface">Receba sua rotina personalizada com produtos
+                            ideais</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Best Sellers Section -->
+        <section class="py-20 px-margin-mobile md:px-margin-desktop bg-[#f2f2f0]">
+            <div class="max-w-container-max mx-auto flex flex-col lg:flex-row gap-12 items-center">
+                <div class="lg:w-1/4 flex flex-col gap-6">
+                    <span class="font-label-xs text-label-xs text-black/40 uppercase tracking-widest">BEST
+                        SELLERS</span>
+                    <h2 class="font-display-lg text-4xl text-black">Os queridinhos das brasileiras</h2>
+                    <div>
+                        <button
+                            class="bg-black text-white font-title-sm text-title-sm uppercase px-6 py-3 rounded-DEFAULT hover:bg-[#222] transition-colors inline-flex items-center gap-2">
+                            VER TODOS OS PRODUTOS
+                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="lg:w-3/4 overflow-x-auto pb-4 hide-scrollbar">
+                    <div class="flex gap-6 w-max">
+                        <!-- Product 1 -->
+                        <div
+                            class="w-64 bg-white rounded-2xl p-4 shadow-sm border border-surface-container-low flex flex-col">
+                            <div
+                                class="aspect-square bg-surface-container-lowest rounded-xl mb-4 flex items-center justify-center p-4">
+                                <img alt="Anua Toner" class="h-full object-contain mix-blend-multiply"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlVIk5i2vs9KaEwKQX0vw9_mAku3A7jU3FqTXMa3nxh9n4HYLNlc--qHPjoyNJ2N2vLg29EMlI2p0VapvmbI8NQ1vdhqvMfs0MDODU1bBc51q6CDWhRwWmx_mf-AfkfCsn2P6JBkPpnyE4v50KtNvLtCssX6nGsB2YqtJ8i2X0SwQ60EzBBCbYoZxj8Yec0-eggdsclC5i7tMdMpx5dbdYtKLQQ0ip-kY3zJLKLbhNwwI_V6cAqEFktND3XsrD6ulB1-8Q_qUOZN4" />
+                            </div>
+                            <span
+                                class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider mb-1">Anua</span>
+                            <h4 class="text-sm font-semibold text-on-surface mb-4 leading-tight flex-grow">Heartleaf 77%
+                                Toner 250ml</h4>
+                            <div class="flex items-center justify-between mt-auto">
+                                <span class="font-bold text-on-surface">R$ 129,90</span>
+                                <button
+                                    class="w-8 h-8 rounded-full border border-outline flex items-center justify-center text-on-surface hover:bg-surface-container-low transition-colors">
+                                    <span class="material-symbols-outlined text-sm">add</span>
+                                </button>
+                            </div>
+                        </div>
+                        <!-- Product 2 -->
+                        <div
+                            class="w-64 bg-white rounded-2xl p-4 shadow-sm border border-surface-container-low flex flex-col">
+                            <div
+                                class="aspect-square bg-surface-container-lowest rounded-xl mb-4 flex items-center justify-center p-4">
+                                <img alt="Skin1004 Ampoule" class="h-full object-contain mix-blend-multiply"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwxWON1rPjDNN1I_SHAWaudVvBDmukYJ0qEbLZH62eXdeqyv-xAXA8W67yhni2adLzy3v9s-82FKWBtxFoE1vN937Et9ieAk_IIgQp2j0MY6IMuJf0dVcZlL87BZXEwLDjmSQ9tQpgBFODponSdNMzm2M90179QHoxaA94rN80nG-w_21EwF4eeyAatGHxUAebkah1i5AiDqhAgD_267h4aFwV4JzPGQDLlzFB96Fvv0L2pRz19qQ_aVojFotIvJXfPAWABnAo7dQ" />
+                            </div>
+                            <span
+                                class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider mb-1">Skin1004</span>
+                            <h4 class="text-sm font-semibold text-on-surface mb-4 leading-tight flex-grow">Madagascar
+                                Centella Ampoule 100ml</h4>
+                            <div class="flex items-center justify-between mt-auto">
+                                <span class="font-bold text-on-surface">R$ 119,90</span>
+                                <button
+                                    class="w-8 h-8 rounded-full border border-outline flex items-center justify-center text-on-surface hover:bg-surface-container-low transition-colors">
+                                    <span class="material-symbols-outlined text-sm">add</span>
+                                </button>
+                            </div>
+                        </div>
+                        <!-- Product 3 -->
+                        <div
+                            class="w-64 bg-white rounded-2xl p-4 shadow-sm border border-surface-container-low flex flex-col">
+                            <div
+                                class="aspect-square bg-surface-container-lowest rounded-xl mb-4 flex items-center justify-center p-4">
+                                <img alt="COSRX Essence" class="h-full object-contain mix-blend-multiply"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0FJCOGdbx0wCutWwm1m2UCUg6o83bszoRiRprv6TzNXENKHR4Qnv4W_M2DJjxUPtEXHGUcEUHMnToukLTYjraNzBNpXR_FXtcutdWMftBf0UaClN1Oly2zAUF1COAO1P4CO8qHH9Hn7fOqWS57utpNp9ntZywNlZv39PrgwR-Xk5gKVQ7URpDCXQIeucxKaSuhyGMyNleM5jrZpnrv_jJ4wtZvycXXkkwndHAoEftu-n2ihZ3wvNAiu3uG3RygFydSvooZG-0xIA" />
+                            </div>
+                            <span
+                                class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider mb-1">COSRX</span>
+                            <h4 class="text-sm font-semibold text-on-surface mb-4 leading-tight flex-grow">Advanced
+                                Snail 96 Mucin Essence 100ml</h4>
+                            <div class="flex items-center justify-between mt-auto">
+                                <span class="font-bold text-on-surface">R$ 139,90</span>
+                                <button
+                                    class="w-8 h-8 rounded-full border border-outline flex items-center justify-center text-on-surface hover:bg-surface-container-low transition-colors">
+                                    <span class="material-symbols-outlined text-sm">add</span>
+                                </button>
+                            </div>
+                        </div>
+                        <!-- Product 4 -->
+                        <div
+                            class="w-64 bg-white rounded-2xl p-4 shadow-sm border border-surface-container-low flex flex-col relative">
+                            <div
+                                class="absolute top-6 left-6 z-10 bg-[#F05A3E] text-white text-[10px] font-bold px-2 py-1 rounded-sm uppercase">
+                                BEST</div>
+                            <div
+                                class="aspect-square bg-surface-container-lowest rounded-xl mb-4 flex items-center justify-center p-4">
+                                <img alt="Medicube Serum"
+                                    class="h-full object-contain mix-blend-multiply filter hue-rotate-[-30deg]"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwxWON1rPjDNN1I_SHAWaudVvBDmukYJ0qEbLZH62eXdeqyv-xAXA8W67yhni2adLzy3v9s-82FKWBtxFoE1vN937Et9ieAk_IIgQp2j0MY6IMuJf0dVcZlL87BZXEwLDjmSQ9tQpgBFODponSdNMzm2M90179QHoxaA94rN80nG-w_21EwF4eeyAatGHxUAebkah1i5AiDqhAgD_267h4aFwV4JzPGQDLlzFB96Fvv0L2pRz19qQ_aVojFotIvJXfPAWABnAo7dQ" />
+                            </div>
+                            <span
+                                class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider mb-1">Medicube</span>
+                            <h4 class="text-sm font-semibold text-on-surface mb-4 leading-tight flex-grow">PORE Pink
+                                Peptide Serum 30ml</h4>
+                            <div class="flex items-center justify-between mt-auto">
+                                <span class="font-bold text-on-surface">R$ 189,90</span>
+                                <button
+                                    class="w-8 h-8 rounded-full border border-outline flex items-center justify-center text-on-surface hover:bg-surface-container-low transition-colors">
+                                    <span class="material-symbols-outlined text-sm">add</span>
+                                </button>
+                            </div>
+                        </div>
+                        <!-- Product 5 -->
+                        <div
+                            class="w-64 bg-white rounded-2xl p-4 shadow-sm border border-surface-container-low flex flex-col">
+                            <div
+                                class="aspect-square bg-surface-container-lowest rounded-xl mb-4 flex items-center justify-center p-4">
+                                <img alt="Round Lab Moisturizer" class="h-full object-contain mix-blend-multiply"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6yDZrzJD3GWiEdLQjMTph6IDy--aPZ1BB_cz1ULaBPAs63-qCNvprUmXLbqo820LOUi1unrH4FqqWFK4k1GNyRq2gns0hJ2k2XtutfbKJK-7GcQgv6p5mX3vN1PL9F2bSdPIOjvk9dvAvVN_MYbsUxmAEQbFmcV3khxI1GIuXyjLwcdANyZOOR5YkvFRtRii7HVMKNuQf4sjo-YA6IAuxnvVULSgkQE6QVlVbak-7f892_y2WIFlwtghKBXTERy6OguJ0BgnH0II" />
+                            </div>
+                            <span
+                                class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider mb-1">Round
+                                Lab</span>
+                            <h4 class="text-sm font-semibold text-on-surface mb-4 leading-tight flex-grow">Birch Juice
+                                Moisturizer 80ml</h4>
+                            <div class="flex items-center justify-between mt-auto">
+                                <span class="font-bold text-on-surface">R$ 119,90</span>
+                                <button
+                                    class="w-8 h-8 rounded-full border border-outline flex items-center justify-center text-on-surface hover:bg-surface-container-low transition-colors">
+                                    <span class="material-symbols-outlined text-sm">add</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Kits Personalizados Section -->
+        <section class="py-20 px-margin-mobile md:px-margin-desktop bg-white">
+            <div class="max-w-container-max mx-auto flex flex-col lg:flex-row gap-12 items-center">
+                <div class="lg:w-1/4 flex flex-col gap-6">
+                    <span class="font-label-xs text-label-xs text-on-surface-variant uppercase tracking-widest">KITS
+                        PERSONALIZADOS</span>
+                    <h2 class="font-display-lg text-4xl text-on-surface">Rotinas completas para cada necessidade</h2>
+                    <ul class="space-y-3 mt-2 text-sm text-on-surface-variant">
+                        <li class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-xl" data-icon="verified">verified</span>
+                            Produtos selecionados pela IA
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-xl" data-icon="routine">sync</span>
+                            Rotina simples e eficaz
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-xl" data-icon="auto_awesome">auto_awesome</span>
+                            Resultados reais e visíveis
+                        </li>
+                    </ul>
+                    <div class="mt-4">
+                        <button
+                            class="bg-black text-white font-title-sm text-title-sm uppercase px-8 py-4 rounded-DEFAULT hover:bg-[#333333] transition-colors inline-flex items-center">
+                            VER TODOS OS KITS
+                        </button>
+                    </div>
+                </div>
+                <div class="lg:w-3/4 overflow-x-auto pb-4 hide-scrollbar">
+                    <div class="flex gap-6 w-max items-stretch">
+                        <!-- Kit 1 -->
+                        <div
+                            class="w-72 bg-white rounded-2xl p-6 shadow-sm border border-surface-container-low flex flex-col relative">
+                            <div
+                                class="absolute top-4 left-4 z-10 bg-[#F05A3E] text-white text-[10px] font-bold px-2 py-1 rounded-sm uppercase">
+                                MAIS VENDIDO</div>
+                            <div class="aspect-[4/3] flex items-end justify-center gap-1 mb-6">
+                                <div class="w-1/3 h-2/3 bg-green-800/20 rounded shadow-sm"></div>
+                                <div class="w-1/4 h-3/4 bg-white border border-slate-200 rounded shadow-sm"></div>
+                                <div class="w-1/4 h-1/2 bg-slate-100 rounded shadow-sm"></div>
+                            </div>
+                            <h4 class="text-base font-bold text-on-surface mb-2">Kit Acne Control</h4>
+                            <p class="text-xs text-on-surface-variant mb-6 flex-grow">Reduz acne, controla oleosidade e
+                                acalma a pele</p>
+                            <div class="flex flex-col">
+                                <span class="text-[10px] text-on-surface-variant uppercase tracking-widest">A PARTIR
+                                    DE</span>
+                                <span class="font-display-lg text-xl font-semibold text-on-surface">R$ 299,90</span>
+                            </div>
+                        </div>
+                        <!-- Kit 2 -->
+                        <div
+                            class="w-72 bg-white rounded-2xl p-6 shadow-sm border border-surface-container-low flex flex-col">
+                            <div class="aspect-[4/3] flex items-end justify-center gap-1 mb-6">
+                                <div class="w-1/4 h-3/4 bg-amber-100/50 rounded shadow-sm"></div>
+                                <div class="w-1/4 h-full bg-white border border-slate-200 rounded shadow-sm"></div>
+                                <div class="w-1/4 h-2/3 bg-slate-100 rounded shadow-sm"></div>
+                            </div>
+                            <h4 class="text-base font-bold text-on-surface mb-2">Kit Glow Coreano</h4>
+                            <p class="text-xs text-on-surface-variant mb-6 flex-grow">Pele iluminada, hidratada e com
+                                efeito glow</p>
+                            <div class="flex flex-col">
+                                <span class="text-[10px] text-on-surface-variant uppercase tracking-widest">A PARTIR
+                                    DE</span>
+                                <span class="font-display-lg text-xl font-semibold text-on-surface">R$ 329,90</span>
+                            </div>
+                        </div>
+                        <!-- Kit 3 -->
+                        <div
+                            class="w-72 bg-white rounded-2xl p-6 shadow-sm border border-surface-container-low flex flex-col">
+                            <div class="aspect-[4/3] flex items-end justify-center gap-1 mb-6">
+                                <div class="w-1/5 h-2/3 bg-rose-200/50 rounded shadow-sm"></div>
+                                <div class="w-1/4 h-3/4 bg-rose-100/50 rounded shadow-sm"></div>
+                                <div class="w-1/4 h-full bg-amber-900/80 rounded shadow-sm"></div>
+                                <div class="w-1/5 h-1/2 bg-amber-800/80 rounded shadow-sm"></div>
+                            </div>
+                            <h4 class="text-base font-bold text-on-surface mb-2">Kit Anti-idade</h4>
+                            <p class="text-xs text-on-surface-variant mb-6 flex-grow">Reduz linhas, melhora firmeza e
+                                elasticidade</p>
+                            <div class="flex flex-col">
+                                <span class="text-[10px] text-on-surface-variant uppercase tracking-widest">A PARTIR
+                                    DE</span>
+                                <span class="font-display-lg text-xl font-semibold text-on-surface">R$ 349,90</span>
+                            </div>
+                        </div>
+                        <!-- Kit 4 -->
+                        <div
+                            class="w-72 bg-white rounded-2xl p-6 shadow-sm border border-surface-container-low flex flex-col">
+                            <div class="aspect-[4/3] flex items-end justify-center gap-1 mb-6">
+                                <div class="w-1/4 h-3/4 bg-slate-100 rounded shadow-sm"></div>
+                                <div class="w-1/4 h-2/3 bg-white border border-slate-200 rounded shadow-sm"></div>
+                                <div class="w-1/3 h-full bg-orange-100/50 rounded shadow-sm"></div>
+                            </div>
+                            <h4 class="text-base font-bold text-on-surface mb-2">Kit Pele Sensível</h4>
+                            <p class="text-xs text-on-surface-variant mb-6 flex-grow">Acalma, hidrata e fortalece a
+                                barreira da pele</p>
+                            <div class="flex flex-col">
+                                <span class="text-[10px] text-on-surface-variant uppercase tracking-widest">A PARTIR
+                                    DE</span>
+                                <span class="font-display-lg text-xl font-semibold text-on-surface">R$ 279,90</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-center pl-4">
+                            <button
+                                class="w-10 h-10 rounded-full border border-outline flex items-center justify-center text-on-surface hover:bg-surface-container-low transition-colors">
+                                <span class="material-symbols-outlined">arrow_forward</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Product Showcase Section REMOVED -->
+        <section class="hidden">
+            <div class="max-w-container-max mx-auto">
+                <div class="text-center mb-16">
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+                    <!-- Product 1 -->
+                    <div class="group cursor-pointer">
+                        <div
+                            class="bg-surface-container-low aspect-[3/4] mb-4 flex items-center justify-center p-8 relative overflow-hidden transition-all duration-300 group-hover:shadow-[0_10px_40px_rgba(45,41,38,0.04)] group-hover:bg-white">
+                            <img class="w-full h-full object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-105"
+                                data-alt="Minimalist skincare bottle on white background, clean lighting, clinical aesthetic"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlVIk5i2vs9KaEwKQX0vw9_mAku3A7jU3FqTXMa3nxh9n4HYLNlc--qHPjoyNJ2N2vLg29EMlI2p0VapvmbI8NQ1vdhqvMfs0MDODU1bBc51q6CDWhRwWmx_mf-AfkfCsn2P6JBkPpnyE4v50KtNvLtCssX6nGsB2YqtJ8i2X0SwQ60EzBBCbYoZxj8Yec0-eggdsclC5i7tMdMpx5dbdYtKLQQ0ip-kY3zJLKLbhNwwI_V6cAqEFktND3XsrD6ulB1-8Q_qUOZN4" />
+                        </div>
+                        <div>
+                            <span
+                                class="font-label-xs text-label-xs text-[#F05A3E] uppercase tracking-widest mb-1 block">ANUA</span>
+                            <h4 class="font-title-sm text-title-sm text-on-surface mb-2">Heartleaf 77% Soothing Toner
+                            </h4>
+                            <p class="font-body-rg text-body-rg text-on-surface-variant">R$ 189,00</p>
+                        </div>
+                    </div>
+                    <!-- Product 2 -->
+                    <div class="group cursor-pointer">
+                        <div
+                            class="bg-surface-container-low aspect-[3/4] mb-4 flex items-center justify-center p-8 relative overflow-hidden transition-all duration-300 group-hover:shadow-[0_10px_40px_rgba(45,41,38,0.04)] group-hover:bg-white">
+                            <img class="w-full h-full object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-105"
+                                data-alt="Glass skincare serum dropper bottle on neutral background, premium lighting"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwxWON1rPjDNN1I_SHAWaudVvBDmukYJ0qEbLZH62eXdeqyv-xAXA8W67yhni2adLzy3v9s-82FKWBtxFoE1vN937Et9ieAk_IIgQp2j0MY6IMuJf0dVcZlL87BZXEwLDjmSQ9tQpgBFODponSdNMzm2M90179QHoxaA94rN80nG-w_21EwF4eeyAatGHxUAebkah1i5AiDqhAgD_267h4aFwV4JzPGQDLlzFB96Fvv0L2pRz19qQ_aVojFotIvJXfPAWABnAo7dQ" />
+                        </div>
+                        <div>
+                            <span
+                                class="font-label-xs text-label-xs text-[#F05A3E] uppercase tracking-widest mb-1 block">SKIN1004</span>
+                            <h4 class="font-title-sm text-title-sm text-on-surface mb-2">Madagascar Centella Ampoule
+                            </h4>
+                            <p class="font-body-rg text-body-rg text-on-surface-variant">R$ 145,00</p>
+                        </div>
+                    </div>
+                    <!-- Product 3 -->
+                    <div class="group cursor-pointer">
+                        <div
+                            class="bg-surface-container-low aspect-[3/4] mb-4 flex items-center justify-center p-8 relative overflow-hidden transition-all duration-300 group-hover:shadow-[0_10px_40px_rgba(45,41,38,0.04)] group-hover:bg-white">
+                            <img class="w-full h-full object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-105"
+                                data-alt="White skincare cream jar, soft shadows, clean minimalist background"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6yDZrzJD3GWiEdLQjMTph6IDy--aPZ1BB_cz1ULaBPAs63-qCNvprUmXLbqo820LOUi1unrH4FqqWFK4k1GNyRq2gns0hJ2k2XtutfbKJK-7GcQgv6p5mX3vN1PL9F2bSdPIOjvk9dvAvVN_MYbsUxmAEQbFmcV3khxI1GIuXyjLwcdANyZOOR5YkvFRtRii7HVMKNuQf4sjo-YA6IAuxnvVULSgkQE6QVlVbak-7f892_y2WIFlwtghKBXTERy6OguJ0BgnH0II" />
+                        </div>
+                        <div>
+                            <span
+                                class="font-label-xs text-label-xs text-[#F05A3E] uppercase tracking-widest mb-1 block">ROUND
+                                LAB</span>
+                            <h4 class="font-title-sm text-title-sm text-on-surface mb-2">1025 Dokdo Cream</h4>
+                            <p class="font-body-rg text-body-rg text-on-surface-variant">R$ 210,00</p>
+                        </div>
+                    </div>
+                    <!-- Product 4 -->
+                    <div class="group cursor-pointer">
+                        <div
+                            class="bg-surface-container-low aspect-[3/4] mb-4 flex items-center justify-center p-8 relative overflow-hidden transition-all duration-300 group-hover:shadow-[0_10px_40px_rgba(45,41,38,0.04)] group-hover:bg-white">
+                            <img class="w-full h-full object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-105"
+                                data-alt="Minimalist skincare essence bottle, translucent liquid, soft elegant lighting"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0FJCOGdbx0wCutWwm1m2UCUg6o83bszoRiRprv6TzNXENKHR4Qnv4W_M2DJjxUPtEXHGUcEUHMnToukLTYjraNzBNpXR_FXtcutdWMftBf0UaClN1Oly2zAUF1COAO1P4CO8qHH9Hn7fOqWS57utpNp9ntZywNlZv39PrgwR-Xk5gKVQ7URpDCXQIeucxKaSuhyGMyNleM5jrZpnrv_jJ4wtZvycXXkkwndHAoEftu-n2ihZ3wvNAiu3uG3RygFydSvooZG-0xIA" />
+                        </div>
+                        <div>
+                            <span
+                                class="font-label-xs text-label-xs text-[#F05A3E] uppercase tracking-widest mb-1 block">MIXSOON</span>
+                            <h4 class="font-title-sm text-title-sm text-on-surface mb-2">Bean Essence</h4>
+                            <p class="font-body-rg text-body-rg text-on-surface-variant">R$ 235,00</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-12 text-center">
+                    <button
+                        class="bg-transparent text-on-surface border border-outline font-title-sm text-title-sm uppercase px-8 py-4 rounded-DEFAULT hover:bg-surface-container-low transition-colors inline-flex items-center justify-center">
+                        VER TODOS OS PRODUTOS
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer class="w-full py-12 px-8 bg-black border-t border-white/10">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-8 max-w-screen-2xl mx-auto">
+            <!-- Brand Logo / Copyright -->
+            <div class="flex flex-col items-center md:items-start gap-2">
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
